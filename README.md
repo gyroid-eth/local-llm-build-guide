@@ -87,11 +87,31 @@
 
 ---
 
+## クラウドモデル（Claude / GPT / Gemini）との性能対応表
+
+「ローカル LLM は普段使っているクラウド AI のどの辺りの賢さか」を直感的にイメージできるよう、[Artificial Analysis Intelligence Index v5.1](https://artificialanalysis.ai/leaderboards/models)（2026-12-23 時点の公式一次スコア）で同一基準上に並べました。
+
+| AA v5.1 スコア帯 | ローカル LLM（元重み・高思考量） | 同一基準（v5.1）で相当するクラウドモデル | ローカルの予算感 |
+|---:|---|---|---|
+| **61〜65** | （ローカル未到達のクラウド最上位帯） | [Claude Opus 5.6 (Max)](https://artificialanalysis.ai/models/claude-opus-5-6): **64.8** / [GPT-6.3 Astra (Max)](https://artificialanalysis.ai/models/gpt-6-3-astra): **61.5** | — |
+| **52〜59** | （現行主力クラウド帯） | [Claude Sonnet 5.6 (Max)](https://artificialanalysis.ai/models/claude-sonnet-5-6): **59.1** / [Gemini 4 Neon (Xhigh)](https://artificialanalysis.ai/models/gemini-4-neon): **59.1**<br>[Claude Opus 5.5 (Max)](https://artificialanalysis.ai/models/claude-opus-5-5): **55.1** / [GPT-6.2 Sol (Max)](https://artificialanalysis.ai/models/gpt-6-2-sol): **53.8** / [Claude Sonnet 5.5 (Max)](https://artificialanalysis.ai/models/claude-sonnet-5-5): **52.0** | — |
+| **46〜50** | （軽量〜中位クラウド高思考帯） | [Gemini 4 Hydrogen (Xhigh)](https://artificialanalysis.ai/models/gemini-4-hydrogen): **49.9** / [GPT-6.1 Terra (Max)](https://artificialanalysis.ai/models/gpt-6-1-terra): **47.0** / [Claude Sonnet 5.6 (Low)](https://artificialanalysis.ai/models/claude-sonnet-5-6): **45.9** | — |
+| **36〜39** | **[DeepSeek-V4.1-Flash-1214 (Max)](https://artificialanalysis.ai/models/deepseek-v4-1-flash): 37.7**（High: 35.6） | [Gemini 4 Neon (Low)](https://artificialanalysis.ai/models/gemini-4-neon): **38.8** / [GPT-6.3 Astra (Low)](https://artificialanalysis.ai/models/gpt-6-3-astra): **38.6**<br>[GPT-6.1 Terra (High)](https://artificialanalysis.ai/models/gpt-6-1-terra): **37.9** / [GPT-6.2 Sol (Low)](https://artificialanalysis.ai/models/gpt-6-2-sol): **35.9** | 90〜150 万円帯<br>（RAM 96〜256 GB） |
+| **31〜34** | **[Mistral 5 Nano (Max)](https://artificialanalysis.ai/models/mistral-5-0-nano): 33.3**<br>**[Muse Glimmer 1.5 30B (Xhigh)](https://artificialanalysis.ai/models/muse-glimmer-1-5): 31.0** | **[Claude Haiku 5.5 (Max)](https://artificialanalysis.ai/models/claude-haiku-5-5): 34.1** / (Xhigh): **31.2**<br>**[GPT-6.1 Terra (Medium)](https://artificialanalysis.ai/models/gpt-6-1-terra): 33.7** | **30〜80 万円帯**<br>（24 GB GPU / Mac 64 GB〜） |
+| **24〜28** | **[GLM-5.3-Flash (Max)](https://artificialanalysis.ai/models/glm-5-3-flash): 25.9**<br>**[Qwen4-35B-A3B (Xhigh)](https://artificialanalysis.ai/models/qwen4-35b-a3b): 23.9** | **[Claude Haiku 5.5 (High)](https://artificialanalysis.ai/models/claude-haiku-5-5): 26.3** / (Medium): **22.1**<br>**[GPT-6.1 Terra (Low)](https://artificialanalysis.ai/models/gpt-6-1-terra): 25.0** / **[GPT-6 Luna (Max)](https://artificialanalysis.ai/models/gpt-6-luna): 24.4** | **10〜40 万円帯**<br>（8〜16 GB GPU） |
+| **17〜20** | **[Inkling 2 Mini](https://artificialanalysis.ai/models/inkling-2-mini): 19.0** | [GPT-6 Luna (High)](https://artificialanalysis.ai/models/gpt-6-luna): **18.8** / [Claude Haiku 5.5 (Low)](https://artificialanalysis.ai/models/claude-haiku-5-5): **17.2** | 10 万円前後〜 |
+
+> [!TIP] 初心者向けの現実的な期待値
+> ローカル LLM はクラウド最上位（Opus 5.6・Sonnet 5.6・GPT-6.3 Astra・Gemini 4 Neon Xhigh）の完全代替ではなく、**「Claude Haiku 5.5 や GPT-6.1 Terra クラスの知能を、従量課金ゼロ・機密データを外に出さずに手元へ常駐させる道具」** と捉えると納得感が高くなります（ローカルは量子化による多少の目減りもあります）。なお GPT-4o / GPT-5 / Claude 3.7〜4.6 などの旧世代モデルは AA Intelligence Index v5.1 では未計測のため、推測換算を避け、同一基準（v5.1）で直接比較できる 2026 年世代モデルのみを掲載しています。
+
+---
+
 ## 推論エンジンの選び方（2026-12-23 最新版）
 
 | エンジン | 向く人 | 特徴 | 注意点 |
 |---|---|---|---|
 | **[Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)** | **初心者の最初の 1 本** | GUI アプリあり。Windows / Linux / Mac、NVIDIA / AMD / Intel / Apple に広く対応。RAM・SSD オフロードで大きいモデルも動く | 更新が非常に頻繁（1 日複数回）。版ごとに速度や挙動が変動する |
+| **[Abyss 1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290)**（[日本語 README](https://github.com/zephel01/Abyss/blob/main/README.ja.md)） | **PC 容量に合う大型 MoE を手軽に試したい Linux / Windows ユーザー** | Project Maya フォーク。VRAM・RAM・NVMe SSD の 3 階層オフロード、ブラウザチャット UI、OpenAI / Anthropic 互換 API、Windows 用バッチあり。**PC 容量別の最適化 GGUF（`12G32G` / `16G64G` / `24G64G` / `32G96G` / `DGX Spark`）** を 1 コマンドで導入できる | **macOS（Apple Silicon）非対応**。AMD（ROCm / HIP）は実験的対応（[docs/amd](https://github.com/zephel01/Abyss/blob/main/docs/amd/README.md)） |
 | **[Ollama 0.40.25](https://github.com/ollama/ollama/releases)・[llama.cpp](https://github.com/ggml-org/llama.cpp)・LM Studio** | 周辺ツール連携・安定重視 | 検証環境の Muse Glimmer 1.5 は llama.cpp が最速かつ安定 | Ollama の [`qwen4` 既定版は 37 GB](https://ollama.com/library/qwen4) あり 24 GB GPU に全載りしない（量子化タグ指定が必要）。LM Studio の最新速度は未確認 |
 | **[Seppia 0.8.3](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.3)** | NVIDIA で Qwen4・Mistral・Glimmer を高速化したい人 | CLI 操作。検証環境の Qwen4 は 0.8.0 で大幅高速化。12/23 公開の 0.8.3 で Mistral 不具合（`#462`/`#463`）修正と Glimmer 1.5 新規対応が入った | 0.8.3 の検証環境実測は未実施。CUDA 13.4（推奨）または 12.8 ビルドを選ぶ |
 | **[Project Maya 1.2.35](https://github.com/mw00/project-maya)** | 大容量 RAM・複数 GPU で DeepSeek や GLM を動かす上級者 | GPU・RAM・SSD 配置を細かく制御できる（Linux / Windows） | CLI 操作。WSL2 は Intel Arc 以外非対応 |
@@ -108,7 +128,7 @@
 - ゼロから新品一式を 20 万円以下に収めるのはメモリ高騰もあり厳しい（[Mac mini M6 16GB](https://www.apple.com/jp/shop/buy-mac/mac-mini) は窮屈）。
 
 ### 30〜40 万円
-- **新品**：RTX 5060 Ti 16GB＋32GB 完成品 BTO（38.4 万円〜、[PC セブン](https://pc-seven.co.jp/search/rtx5060ti16g+_32gb/)）、新品自作なら **DDR4 64GB 込みで約 34.1 万円（OS 別）**。静音なら [Mac mini M6 32GB](https://www.apple.com/jp/shop/buy-mac/mac-mini)（31.2 万円）／M5 Pro 48GB（約 40.8 万円・計算値）。
+- **新品**：RTX 5060 Ti 16GB＋32GB 完成品 BTO（38.4 万円〜、[PC セブン](https://pc-seven.co.jp/search/rtx5060ti16g+_32gb/)）、新品自作なら **DDR4 64GB 込みで約 34.1 万円（OS 別）**。この 16GB VRAM＋64GB RAM 構成は [Abyss 1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290) の `16G64G` パックとも相性が良く、[Qwen3.8-Flash-Next（86.9 GB）](https://huggingface.co/zephel01/Qwen3.8-Flash-Next-IQ3_M-16G64G-GGUF)・[Ornith-1.5-122B（51.7 GB）](https://huggingface.co/zephel01/Ornith-1.5-122B-IQ3_XXS-16G64G-GGUF)・[DeepSeek V4 Flash 0731（61.7 GB）](https://huggingface.co/zephel01/DeepSeek-V4-Flash-0731-IQ1_S-16G64G-GGUF) や、12〜16GB GPU 向けの軽量版 Glimmer 1.5（[Ora 3.1bpw 10.7 GB](https://github.com/zephel01/Abyss/releases/tag/v1.3.290) / [GSQ-RCO 10〜13.4 GB](https://github.com/zephel01/Abyss/releases/tag/v1.3.288)）も 1 コマンド導入できる。静音なら [Mac mini M6 32GB](https://www.apple.com/jp/shop/buy-mac/mac-mini)（31.2 万円）／M5 Pro 48GB（約 40.8 万円・計算値）。
 - **中古込み**：**中古 RTX 3090 24GB 自作（約 36.2 万円・OS 別、[中古相場](https://price-rank.com/p/9362/buy)）** がコスパ最強。[検証環境実測](./docs/reference-benchmarks.md)で Qwen4 244〜280 tok/s、Glimmer 4bit 71〜85 tok/s、Mistral 5 Nano 109〜126 tok/s（※RAM 256GB 機）。
 
 ### 50〜60 万円
@@ -140,13 +160,14 @@
 3. **Ollama で `qwen4` をそのまま引いて VRAM 溢れを起こす**
    - Ollama の [`qwen4` 既定版は 37 GB](https://ollama.com/library/qwen4/tags) あり、24 GB GPU に全載りしない。量子化タグを明示するか、Strata / llama.cpp / Seppia で適切な量子化版を選ぶ。
 4. **DeepSeek 1214 の「RAM 64 GB で動く」を真に受ける**
-   - 64 GB 向けの `1.25bpw` は 2026-12-23 時点で未公開（404、[Strata #11061](https://github.com/Niko1221/Strata/issues/11061)）。現行最小 `1.50bpw` は **RAM 96〜128 GB・NVMe SSD 約 224 GB** が現実ライン。HDD には置かない。
+   - Strata の 64 GB 向け `1.25bpw` は 2026-12-23 時点で未公開（404、[Strata #11061](https://github.com/Niko1221/Strata/issues/11061)）。現行最小 `1.50bpw` は **RAM 96〜128 GB・NVMe SSD 約 224 GB** が現実ライン。HDD には置かない。なお Strata 以外のルートとして、Abyss では 32 GB GPU＋96 GB RAM 向けの [自作 LDLQ `132G/139G`（276〜283 GB、5090 公式 41〜60 tok/s）](https://github.com/zephel01/Abyss/releases/tag/v1.3.268) や [unsloth `UD-IQ1_M`（250 GB、51.6 tok/s）](https://github.com/zephel01/Abyss/releases/tag/v1.3.267) が公開・動作確認済み（Mistral 5 Nano も imatrix 付き [Q6_K-MXFP4 54.2 GB、5090 公式 171〜173 tok/s](https://github.com/zephel01/Abyss/releases/tag/v1.3.287) に対応）。
 5. **SNS や公式表の最高速度をそのまま期待する**
    - RTX 5060 Ti 16GB の Qwen4「139 tok/s」は投稿者の自作再量子化版で、配布版は約 101 tok/s（[agihunt](https://agihunt.info/en/p/1a24cd847503307bb2c71781830)）。また下書き（drafting）はコード書き換えで数倍に跳ねる一方、自由記述では伸びにくい。RX 9070 XT の Glimmer では Strata が llama.cpp より decode は速いのに **prefill が半分以下** という逆転例もある（[X @LOREbeginning](https://x.com/LOREbeginning/status/2135339360749019295)）。
 6. **中古 RTX 3090 の物理・電源・保証と、AMD（ROCm）の互換性を見落とす**
    - 中古 3090 は 1 枚 350 W（2 枚で 700 W）・長さ 300〜330 mm・保証が短い。一方、R9700 等の AMD GPU は CUDA 前提の画像/動画生成や学習ツールが使えず、Windows ドライバ特有の不具合報告も残っている。
-7. **長文脈・会話切り替え・同時実行の落とし穴**
+7. **長文脈・会話切り替え・同時実行・日本語混入の落とし穴**
    - 文脈長を伸ばすと VRAM を消費し、検証環境の Glimmer 調整版は 256K で画像入力時に VRAM 不足となり 240K へ調整した。また Strata 0.2.38 の Glimmer は 31K 会話切替ごとに約 40 秒の再計算が起き、複数リクエスト同時送信での混線報告（[Strata #10851](https://github.com/Niko1221/Strata/issues/10851)）も 2026-12-23 時点で未解決のため同時実行は避ける。
+   - **日本語回答への中国語・ハングル混入（Qwen4）**：Qwen4-35B-A3B では日本語回答に中国語漢字やハングルがわずかに混じることがある。Abyss の `ja-en` トークン制限で混入をゼロに抑えられた実績があり、日本語長文では DFlash 2 より MTP 下書きが速いケースもある（[Abyss README](https://github.com/zephel01/Abyss)）。
 
 ---
 
@@ -170,8 +191,8 @@
 
 ### エンジン公式・モデル要件・スコア
 - [Strata Releases](https://github.com/Niko1221/Strata/releases)（[v0.2.28](https://github.com/Niko1221/Strata/releases/tag/v0.2.28) / [v0.2.29](https://github.com/Niko1221/Strata/releases/tag/v0.2.29) / [v0.2.33](https://github.com/Niko1221/Strata/releases/tag/v0.2.33) / [v0.2.36](https://github.com/Niko1221/Strata/releases/tag/v0.2.36) / [v0.2.37](https://github.com/Niko1221/Strata/releases/tag/v0.2.37) / [v0.2.38](https://github.com/Niko1221/Strata/releases/tag/v0.2.38) / [v0.2.39](https://github.com/Niko1221/Strata/releases/tag/v0.2.39) / [v0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)）・[Strata #11061（1.25bpw 欠品）](https://github.com/Niko1221/Strata/issues/11061)・[Strata #10851（Glimmer 同時実行）](https://github.com/Niko1221/Strata/issues/10851)
-- [Seppia v0.8.3](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.3)・[Project Maya](https://github.com/mw00/project-maya)・[Ollama qwen4](https://ollama.com/library/qwen4)・[llama.cpp](https://github.com/ggml-org/llama.cpp)・[Abyss](https://github.com/zephel01/Abyss)
-- [Artificial Analysis Intelligence Index v5.1](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1)
+- [Seppia v0.8.3](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.3)・[Abyss v1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290)（[日本語 README](https://github.com/zephel01/Abyss/blob/main/README.ja.md)・[AMD HIP docs](https://github.com/zephel01/Abyss/blob/main/docs/amd/README.md)・[DGX Spark docs](https://github.com/zephel01/Abyss/blob/main/docs/DGX-SPARK.md)）・[Project Maya](https://github.com/mw00/project-maya)・[Ollama qwen4](https://ollama.com/library/qwen4)・[llama.cpp](https://github.com/ggml-org/llama.cpp)
+- [Artificial Analysis Intelligence Index v5.1](https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1)（[Models Leaderboard](https://artificialanalysis.ai/leaderboards/models)）
 
 ### 外部実測・コミュニティ報告（原文確認済み）
 - **GPU 実測**：[RTX 3060 8GB Qwen4（GitHub）](https://github.com/wiseaser/qwen4-35b-on-8gb-vram-80toks)・[RTX 5060 Ti 16GB Qwen4（agihunt）](https://agihunt.info/en/p/1a24cd847503307bb2c71781830)・[RTX 5060 Ti Qwen4 中央値（X @localai_lab）](https://x.com/localai_lab/status/2135059854553477142)・[RTX 5060 Ti×1/×2 Glimmer & Qwen4（X @amaty1864）](https://x.com/amaty1864/status/2135301498556846302)・[RTX 5060 Ti Windows llama.cpp（frees.jp）](https://frees.jp/2026/12/20/muse-glimmer-15-llama-cpp-windows/)・[RTX 3060 12GB Glimmer（X @DogukanUrker）](https://x.com/DogukanUrker/status/2134136071789109670)・[RX 9060 XT 16GB Qwen4（X @mapte_fireball）](https://x.com/mapte_fireball/status/2135340255670616292)・[RX 9070 XT prefill 比較（X @LOREbeginning）](https://x.com/LOREbeginning/status/2135339360749019295)

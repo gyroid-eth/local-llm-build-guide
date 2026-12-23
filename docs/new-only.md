@@ -23,7 +23,8 @@
 
 - **prefill（読む速さ）** と **decode（書く速さ）** の単位は `tok/s`。実用の目安は、通常チャットで `decode 20+ / prefill 300+`、長文やコーディングエージェントで `decode 40+ / prefill 1,000+`、ほぼ待ちを感じない域で `100+ / 3,000+`。
 - 速度区分は **公式**（開発元のリリース・文書）・**外部実測**（X / 記事 / GitHub 原文確認済み）・**参考**（未公開ファイル前提のためそのまま再現不可）に分ける。新品のみの構成そのものは筆者側で未実測。
-- 最初のエンジンは GUI 付きで Windows / Mac / Linux 全対応の **[Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)** が最も始めやすい。次点で [Ollama 0.40.25](https://github.com/ollama/ollama/releases)（`qwen4` 既定は 37 GB のため量子化指定が必要）・[llama.cpp](https://github.com/ggml-org/llama.cpp)・NVIDIA 高速化向けの [Seppia 0.8.3](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.3)。
+- 最初のエンジンは GUI 付きで Windows / Mac / Linux 全対応の **[Strata 0.2.40](https://github.com/Niko1221/Strata/releases/tag/v0.2.40)** が最も始めやすい。Linux / Windows で PC 容量別の専用 GGUF（`12G32G` / `16G64G` / `32G96G` / `DGX Spark`）を 1 コマンド導入したい場合は **[Abyss 1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290)**（[日本語 README](https://github.com/zephel01/Abyss/blob/main/README.ja.md)・macOS 非対応）も有力。次点で [Ollama 0.40.25](https://github.com/ollama/ollama/releases)（`qwen4` 既定は 37 GB のため量子化指定が必要）・[llama.cpp](https://github.com/ggml-org/llama.cpp)・NVIDIA 高速化向けの [Seppia 0.8.3](https://github.com/sfumato-ai/seppia/releases/tag/v0.8.3)。
+- **クラウドモデルとの賢さ目安（[AA Intelligence Index v5.1](https://artificialanalysis.ai/leaderboards/models)）**：10〜40 万円帯の Qwen4（23.9 点）≒ Claude Haiku 5.5 Medium〜High（22.1〜26.3）/ GPT-6 Luna Max（24.4）、30〜80 万円帯の Glimmer 1.5（31.0）〜Mistral 5 Nano（33.3）≒ Claude Haiku 5.5 Xhigh〜Max（31.2〜34.1）/ GPT-6.1 Terra Medium（33.7）、90〜150 万円帯の DeepSeek 1214（37.7）≒ GPT-6.1 Terra High（37.9）/ GPT-6.3 Astra Low（38.6）。詳細比較表は [README](../README.md) を参照。
 
 ---
 
@@ -71,7 +72,7 @@
 
 ### 動くモデルと速度の目安（30〜40 万円・新品のみ）
 
-- **RTX 5060 Ti 16GB（案 A / B）**：上の「10〜20 万円」の表と同じ（Qwen4 約 87〜101 tok/s、Glimmer 58〜64 tok/s、Mistral 5 Nano 公式 85.3 tok/s）。案 B の RAM 64GB なら Mistral 5 Nano（VRAM＋RAM 40GiB 目安）を安定して載せやすい。
+- **RTX 5060 Ti 16GB（案 A / B）**：上の「10〜20 万円」の表と同じ（Qwen4 約 87〜101 tok/s、Glimmer 58〜64 tok/s、Mistral 5 Nano 公式 85.3 tok/s）。案 B の RAM 64GB なら Mistral 5 Nano（VRAM＋RAM 40GiB 目安）を安定して載せやすく、さらに [Abyss 1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290) の `16G64G` パックで [Qwen3.8-Flash-Next（86.9 GB）](https://huggingface.co/zephel01/Qwen3.8-Flash-Next-IQ3_M-16G64G-GGUF)・[Ornith-1.5-122B（51.7 GB）](https://huggingface.co/zephel01/Ornith-1.5-122B-IQ3_XXS-16G64G-GGUF)・[DeepSeek V4 Flash 0731（61.7 GB）](https://huggingface.co/zephel01/DeepSeek-V4-Flash-0731-IQ1_S-16G64G-GGUF) や、Glimmer 1.5 軽量版（[Ora 3.1bpw 10.7 GB](https://github.com/zephel01/Abyss/releases/tag/v1.3.290) / [GSQ-RCO 10〜13.4 GB](https://github.com/zephel01/Abyss/releases/tag/v1.3.288)）も 1 コマンド導入できる。
 - **Mac mini（案 C）**：
 
 | モデル | 機種 | decode | prefill | 区分・条件と出典 |

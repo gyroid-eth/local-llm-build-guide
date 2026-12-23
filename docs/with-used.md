@@ -24,6 +24,8 @@
 - **検証環境実測** は、筆者側の検証機（RTX 3090 24GB×1〜2・各 250W 制限・48 コア EPYC・DDR4-2400 ECC 8ch 256GB・Linux）での測定値。詳細は [`docs/reference-benchmarks.md`](./reference-benchmarks.md)。一般のデスクトップ PC（2ch メモリ・32〜128GB）では、特に RAM オフロードが絡む 95B 超モデルで検証環境実測より遅くなりうる。
 - **公式** はエンジン作者のリリース値、**外部実測** は原文確認済みの外部報告、**参考** は未公開の 1.25bpw ファイル前提のため今すぐ再現できない値。
 - 中古 GPU は **保証が短い（1 週間〜1 か月程度）・使用履歴が不明・消費電力と発熱が大きい（3090 は 1 枚 350W・長さ 300〜330mm）** というリスクを必ず織り込む。
+- **クラウドモデルとの賢さ目安（[AA Intelligence Index v5.1](https://artificialanalysis.ai/leaderboards/models)）**：10〜20 万円の Qwen4（23.9）≒ Claude Haiku 5.5 Medium〜High（22.1〜26.3）/ GPT-6 Luna Max（24.4）、30〜80 万円の Glimmer 1.5（31.0）〜Mistral 5 Nano（33.3）≒ Claude Haiku 5.5 Xhigh〜Max（31.2〜34.1）/ GPT-6.1 Terra Medium（33.7）、90〜150 万円の DeepSeek 1214（37.7）≒ GPT-6.1 Terra High（37.9）/ GPT-6.3 Astra Low（38.6）。詳細比較表は [README](../README.md) を参照。
+- **Linux / Windows で大型 MoE を狙うなら [Abyss 1.3.290](https://github.com/zephel01/Abyss/releases/tag/v1.3.290)（[日本語 README](https://github.com/zephel01/Abyss/blob/main/README.ja.md)）も有力**：PC 容量別 GGUF（`12G32G` / `24G64G` / `32G96G`）の 1 コマンド導入に加え、DeepSeek 1214 の公開済み [LDLQ `132G/139G`](https://github.com/zephel01/Abyss/releases/tag/v1.3.268)・[unsloth `UD-IQ1_M`](https://github.com/zephel01/Abyss/releases/tag/v1.3.267) や Mistral 5 Nano の [imatrix `Q6_K-MXFP4`](https://github.com/zephel01/Abyss/releases/tag/v1.3.287) にも対応している。
 
 ---
 
